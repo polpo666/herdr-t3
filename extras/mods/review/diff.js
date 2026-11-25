@@ -79,7 +79,7 @@ export function setReviewed(view, files, reviewed, cx) {
   }
   view.version++; view.marks++; view.marking++;
   const { root, page } = view;
-  const shas = files.map(file => file.sha), write = markWrites.then(() => review(root, "/api/review/reviewed", { page, shas, reviewed }));
+  const shas = files.map(file => file.sha), write = markWrites.then(() => review(root, "/api/review/reviewed", { page, shas, reviewed }, view.on));
   markWrites = write.catch(() => {});
   cx.spawn(async (cx) => {
     try { await write; }

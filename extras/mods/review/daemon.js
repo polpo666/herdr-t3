@@ -31,7 +31,27 @@ function call({ port, session }, method, path, body) {
 }
 
 /** Calls the daemon for the worktree at `root`; one that went away (restarted, a new session) is found again once. */
-export async function request(root, method, path, body) {
+export async function request(root, method, path, body = undefined, on = null) {
+  if (on) {
+    const run = async args => {
+      const r = await exec("python3", [".local/share/herdr-t3-review/client.py", ...args], { on, timeout: 90000 });
+      if (r.code !== 0) throw new Error(`${on}: ${r.stderr.trim() || "Review request failed"}`);
+      return JSON.parse(r.stdout);
+    };
+    const args = [root, method, path];
+    if (body !== undefined) {
+      // Keep each argv element below the remote OS limit, including non-ASCII paths.
+      const json = JSON.stringify(body);
+      for (const part of json.match(/[\s\S]{1,16000}/gu) ?? []) args.push(part);
+    }
+    let reply = await run(args);
+    const parts = [reply.part];
+    while (reply.next) {
+      reply = await run(["chunk", reply.next, String(reply.offset)]);
+      parts.push(reply.part);
+    }
+    return JSON.parse(parts.join(""));
+  }
   let r;
   try { r = await call(await connect(root), method, path, body); }
   catch { r = await call(await connect(root, true), method, path, body); }
@@ -41,4 +61,4 @@ export async function request(root, method, path, body) {
 }
 
 /** POSTs to the review API, which names the worktree in the body. */
-export const review = (root, path, body) => request(root, "POST", path, { path: root, ...body });
+export const review = (root, path, body, on = null) => request(root, "POST", path, { path: root, ...body }, on);

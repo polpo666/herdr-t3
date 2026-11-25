@@ -74,7 +74,7 @@ export function loadReview(view, cx, poll = false) {
   const key = JSON.stringify(colors(t));
   readVisible(view, cx, {
     current: () => id === view.loadId,
-    request: () => review(root, "/api/review", { page, colors: colors(t), rows, firstRows: !group }),
+    request: () => review(root, "/api/review", { page, colors: colors(t), rows, firstRows: !group }, view.on),
     commit: (r, cx) => {
       // The theme changed meanwhile: these rows have the old colors, and later reads ask only for files without rows.
       if (JSON.stringify(colors(theme())) !== key) { view.again = true; return; }
@@ -126,8 +126,8 @@ export function loadRows(view, cx) {
   readVisible(view, cx, {
     current: () => id === view.loadId,
     request: () => whole
-      ? review(root, "/api/review/file", { page, file: more, colors: colors(t), from: whole.rows.length })
-      : review(root, "/api/review/rows", { page, colors: colors(t), files: more ? [more] : rows, base: shown.base?.sha ?? "", head: shown.head?.sha ?? "", ...more ? { from: rowCount(view.fileAt(more).hunks) } : {} }),
+      ? review(root, "/api/review/file", { page, file: more, colors: colors(t), from: whole.rows.length }, view.on)
+      : review(root, "/api/review/rows", { page, colors: colors(t), files: more ? [more] : rows, base: shown.base?.sha ?? "", head: shown.head?.sha ?? "", ...more ? { from: rowCount(view.fileAt(more).hunks) } : {} }, view.on),
     commit: (r) => {
       if (JSON.stringify(colors(theme())) !== key) { view.again = true; return; }
       if (r.stale) { view.stale = view.again = true; return; }
@@ -205,7 +205,7 @@ function readFulls(view, cx, { afterPage = false } = {}) {
     intent.period = view.hiddenId;
     readVisible(view, cx, {
       current: () => view.fullReads.get(path) === intent && intent.attempt === attempt && sameFile() && JSON.stringify(colors(theme())) === key,
-      request: () => review(root, "/api/review/file", { page, file: path, colors: palette }),
+      request: () => review(root, "/api/review/file", { page, file: path, colors: palette }, view.on),
       commit: (result, cx) => {
         clipRows(result.rows);
         view.fullReads.delete(path); view.full.set(path, result); view.collapsed.delete(path);
@@ -240,7 +240,7 @@ export function pollReview(view, cx) {
   };
   cx.spawn(async (cx) => {
     try {
-      const s = await review(root, "/api/review/status", { page });
+      const s = await review(root, "/api/review/status", { page }, view.on);
       if (!current()) return;
       const a = view.runState();
       if (!a) return;
@@ -300,7 +300,7 @@ function loadBaseCommits(view, cx) {
   if (view.page === base) return;
   readVisible(view, cx, {
     current: () => root === view.root && base === view.base,
-    request: () => review(root, "/api/review", { page: base, colors: colors(theme()), rows: [] }),
+    request: () => review(root, "/api/review", { page: base, colors: colors(theme()), rows: [] }, view.on),
     commit: (r, cx) => { view.baseCommits = r.commits; cx.notify(); },
   });
 }
@@ -314,7 +314,7 @@ export function analyzeReview(view, cx, force) {
   cx.notify();
   const current = () => view.surfaceAlive() && root === view.root && page === view.page;
   cx.spawn(async (cx) => {
-    try { await review(root, "/api/review/analyze", { page, force }); }
+    try { await review(root, "/api/review/analyze", { page, force }, view.on); }
     catch (e) { if (current()) { view.startingUntil = 0; view.analyzeError = e?.message ?? String(e); view.report(); } }
     if (!current()) return;
     cx.notify();

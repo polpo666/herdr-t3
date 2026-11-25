@@ -10,6 +10,12 @@
 
 Review 跟随你的主题，包括 Graphite 等主题里带透明度的复选框颜色。吸顶文件头保留不透明底色，滚动的代码不会透出并和文件名重叠。
 
+远程工作区在各自机器上运行 Review。通过 SSH 在每台机器的用户目录安装后端和客户端。以下命令在本机仓库根目录执行，将 `HOST` 换成目标 SSH 别名。需要 Python 3、Node 和 npm。
+
+```sh
+ssh HOST 'set -eu; d="$HOME/.local/share/herdr-t3-review"; npm install --prefix "$d" jin.review@0.3.4-fork.6; mkdir -p "$d/bin"; ln -sf "$(command -v node)" "$d/bin/node"; t=$(mktemp "$d/.client.XXXXXX"); cat > "$t"; mv "$t" "$d/client.py"' < scripts/remote-review.py
+```
+
 ## 给 Pi 用的主题导出
 
 `extras/mods/t3-theme-export` 是 [pi-herdr-theme](https://github.com/JinJieBeWater/pi-stuff/tree/main/packages/pi-herdr-theme) 在 Herdr 这一侧的部分。pi-herdr-theme 是[我的 Pi 配置](https://github.com/JinJieBeWater/pi-stuff)里的一个 Pi 扩展，让 Pi 的配色跟着 Herdr 走。这个 mod 没有界面：Herdr 实际显示的颜色一变（设置页点选、布局主题、系统明暗、内置预设都算），它就把 `{ "name", "colors" }` 写到 `~/.cache/herdr-app-theme.json`；扩展监听这个文件，重新生成 Pi 主题。两边都要装：把目录复制进 `~/.config/herdr-app/mods/`，再让你的 Herdr agent 在这个布局的 `work` 列末尾加一次 `{ "id": "theme-export", "type": "block", "size": { "px": 0 }, "content": { "mod": "t3-theme-export" } }`。不要设成隐藏，隐藏的块不会启动。它只在放了这个块的布局里运行：切到其他布局后 Pi 保持原来的颜色，想跟随就在那个布局里也加上。`scripts/update.sh` 更新这个布局时会保留这个块。

@@ -2,6 +2,10 @@
 
 English · [中文](CHANGELOG.zh-CN.md)
 
+## 2026-11-25
+
+- Review reads commits and uncommitted changes on configured remote Herdr machines.
+
 ## 2026-11-23
 
 - Removed the right-end status mark (`working`, `blocked`, `done`, and Inbox `Settled` / `Snoozed` marks plus their snooze countdown timer) from pane headers (`t3-pane`); status stays in the sidebar and tabs. The sub-agent button remains and shows the working mark whenever any descendant is working.

@@ -31,11 +31,11 @@ export function loadSettings(view, cx) {
   view.settingsError = null;
   const failed = (e) => { view.settingsError = e?.message ?? String(e); cx.notify(); };
   cx.spawn(async (cx) => {
-    try { view.agents = await request(root, "GET", "/api/agents"); cx.notify(); } catch (e) { failed(e); }
+    try { view.agents = await request(root, "GET", "/api/agents", undefined, view.on); cx.notify(); } catch (e) { failed(e); }
   });
   cx.spawn(async (cx) => {
     try {
-      const shared = await request(root, "GET", "/api/settings");
+      const shared = await request(root, "GET", "/api/settings", undefined, view.on);
       if (view.settingsRead === read) { view.shared = shared; cx.notify(); }
     } catch (e) { failed(e); }
   });
@@ -56,7 +56,7 @@ function saveShared(view, patch, cx, reload = false) {
   view.shared = merged(view.shared); view.settingsRead = null;
   cx.notify();
   const root = view.root;
-  const turn = saving.then(async () => request(root, "PUT", "/api/settings", merged(await request(root, "GET", "/api/settings"))));
+  const turn = saving.then(async () => request(root, "PUT", "/api/settings", merged(await request(root, "GET", "/api/settings", undefined, view.on)), view.on));
   saving = turn.catch(() => {});
   cx.spawn(async (cx) => {
     try { await turn; view.settingsError = null; }

@@ -38,7 +38,9 @@
 
 需要 Herdr 0.1.16 或更新版本。
 
-让你的 Herdr agent 添加 `herdr.dev/layouts/JinJieBeWater/herdr-t3`。手动安装：把 `layouts/herdr-t3.json`、`layouts/herdr-t3.svg` 和所有 `mods/t3-*` 复制进 `~/.config/herdr-app/`，再把 `keys.json` 合并进你自己的。
+本 fork 增加了远程工作区 Review。克隆本仓库后，按下文安装布局，再按 [Review 扩展说明](docs/user/extras.zh-CN.md#pullsreview) 配置每台远程机器。
+
+手动安装：把 `layouts/herdr-t3.json`、`layouts/herdr-t3.svg` 和所有 `mods/t3-*` 复制进 `~/.config/herdr-app/`，再把 `keys.json` 合并进你自己的。
 
 只想要 Inbox？它也单独发布了一份：[herdr-t3-inbox](https://github.com/JinJieBeWater/herdr-t3-inbox)。
 
@@ -71,7 +73,7 @@
 ## 更新
 
 ```sh
-git clone --depth 1 https://github.com/JinJieBeWater/herdr-t3 && herdr-t3/scripts/update.sh
+git clone --depth 1 https://github.com/polpo666/herdr-t3 && herdr-t3/scripts/update.sh
 ```
 
 脚本先检查配置和必需 mod 的加载入口，再更新布局和 mod，合并 `keys.json`。你的置顶、已收起的 agent、动作、主题、聚焦边框和已安装 Review 栏的配置都会保留。已卸载扩展的布局块会移除。详见[更新](docs/user/guide.zh-CN.md#更新)。
@@ -89,7 +91,7 @@ git clone --depth 1 https://github.com/JinJieBeWater/herdr-t3 && herdr-t3/script
 - `t3-chrome`：macOS 上缩放变化时，改写已安装的 `layouts/herdr-t3.json` 里的窗口按钮位置，让按钮留在品牌栏的中线上；同时改写其中侧栏的最小宽度，让侧栏不窄过它的顶行。
 - `t3-files`：只读，在 space 所在的机器上执行：`git rev-parse`、`git status`、`git check-ignore` 和 `git ls-files`（带 `--no-optional-locks`，不会往 `.git` 里写东西），用 `sh` 列文件夹，在其他机器上也用它查文件大小、搜路径；不在 Git 里时用 `find`；其他机器上的图片用 `base64` 传回。显示的图片复制到 `cache/t3-files/`，mod 停止时删掉。macOS 上的右键菜单：Open、Reveal in Finder 和 Open with 执行 `open`；Insert into agent terminal 借剪贴板粘贴进本标签最后活动的终端，然后恢复你原来的剪贴板。
 - `t3-spaces`、`t3-agents`、`t3-inbox`、`t3-tabs`、`t3-new-menu`、`t3-picker`、`t3-actions`：为每个 space 的图标，在 space 所在的位置（它的机器上）运行 `git rev-parse --show-toplevel`、`sh` 文件检测和 `base64`；找到的图标复制到 `cache/t3-icons/`。
-- `t3-menu`：在 space 的目录里（它的机器上）运行 `git rev-parse`，为菜单区分链接工作树和仓库自己的 checkout。`t3-chrome`、`t3-tabs`、`t3-files`：在标签所在的目录里（本机）运行 `git rev-parse --show-toplevel`，判断 Review 能不能读。`t3-chrome`：`ls` 已安装的 `mods` 目录，列出设置里可选的 Home。
+- `t3-menu`：在 space 的目录里（它的机器上）运行 `git rev-parse`，为菜单区分链接工作树和仓库自己的 checkout。`t3-chrome`、`t3-tabs`、`t3-files`：在工作区所在机器上、标签所在的目录里运行 `git rev-parse --show-toplevel`，判断 Review 能不能读。`t3-chrome`：`ls` 已安装的 `mods` 目录，列出设置里可选的 Home。
 
 布局不发送遥测；可选Review扩展使用它配置的分析服务。
 

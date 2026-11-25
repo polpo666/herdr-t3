@@ -1,5 +1,5 @@
 // A pulls.review review, the one `review` surface of the space panel (docs/adr/0017), showing the active space's. Others ask
-// for a page through shared(PANE); all of it comes from the jin.review daemon, on this machine only: a remote space has none.
+// for a page through shared(PANE); all of it comes from the jin.review daemon, on the workspace machine.
 
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, VirtualListScrollHandle, InputState, TextView } from "gpui-base";
@@ -100,7 +100,7 @@ export default class ReviewPanel extends View {
         const sp = byId.get(id);
         if (!sp || !s.surfaceAlive()) { s.evict(); this.bySpace.delete(id); if (this.front === s) this.front = null; }
         else if (!s.readable()) s.deferRead();
-        else if (s.noRepo && !s.root && !s.loading) { if (!sp.machine && workFolder(id) !== s.startFolder) s.start(sp, cx); }
+        else if (s.noRepo && !s.root && !s.loading) { if (workFolder(id) !== s.startFolder) s.start(sp, cx); }
         else if (s.dirty) s.load(cx);
       }
     });
@@ -127,7 +127,7 @@ export default class ReviewPanel extends View {
     let s = panel.bySpace.get(space.id);
     const born = surfaceBorn("review", space.id);
     if (s && s.surfaceBorn !== born) { s.evict(); panel.bySpace.delete(space.id); if (panel.front === s) panel.front = null; s = null; }
-    if (!s) { s = Object.create(panel); s.begin(space.id); panel.bySpace.set(space.id, s); }
+    if (!s) { s = Object.create(panel); s.begin(space.id, space.machine); panel.bySpace.set(space.id, s); }
     // Shown after another: the latest again, on its own timer, as is its list's scroll and its first read: none can start
     // while drawing (gpui-kit.d.ts). A request in that draw has asked for a read already.
     if (panel.front !== s) { panel.front = s; cx.timer.after(0, (cx) => panel.bring(s, space, cx)); }
@@ -162,7 +162,8 @@ export default class ReviewPanel extends View {
   }
 
   // A space's review's own state, at its start: what review.shown says it showed, and requests from before it ignored.
-  begin(space) {
+  begin(space, machine = null) {
+    this.on = machine;
     this.surfaceBorn = surfaceBorn("review", space);
     // What it showed, if that was this tab's: closed and added again, it starts from the default.
     const was = reviewShown(space);
@@ -193,7 +194,7 @@ export default class ReviewPanel extends View {
       if (this.root || !root) { this.noRepo = !this.root; return cx.notify(); }
       this.noRepo = false;
       this.root = root;
-      const head = await exec("git", ["--no-optional-locks", "-c", "core.fsmonitor=false", "symbolic-ref", "--short", "-q", "HEAD"], { cwd: root }).catch(() => null);
+      const head = await exec("git", ["--no-optional-locks", "-c", "core.fsmonitor=false", "symbolic-ref", "--short", "-q", "HEAD"], { cwd: root, on: this.on }).catch(() => null);
       const branch = head?.code === 0 && head.stdout.trim();
       if (!live()) return;
       if (!this.page) { this.page = this.base = branch ? changesPage(chosenBase(this), branch) : "/worktree"; this.load(cx); }
@@ -458,7 +459,6 @@ export default class ReviewPanel extends View {
     const starting = () => note(loadingState("mods/review", t, "review-loading", "Loading the review…"));
     if (!space) return starting();
     if (panelState().owns && !surfacesFor(space.id).tabs.some(t => t.id === "review")) return div().size_full();
-    if (space.machine) return note(emptyState(t, "review-empty", `${LU}/file-diff.svg`, "Not on this computer", `Review reads repositories on this machine only, and this space is on ${space.machine}.`));
     const s = this.spaceReview(space, cx);
     s.follow(cx);
     if (!s.scroll) return starting();

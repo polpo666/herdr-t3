@@ -2232,9 +2232,9 @@ async function checkInbox() {
     const scope = f.scopes.get("t3-tabs"), reviewSpace = { id: "review-test", active: true, machine: "remote", folder: "/repo", tabs: [] };
     scope.spaces = () => [reviewSpace];
     f.slots.panel = { id: "panel", hidden: true, children: [{ id: "panel-body", active: "panel-empty", children: ["files", "panel-empty", "review"].map(id => ({ id })) }] };
-    let gitReads = 0, gitCode = 128;
-    scope.exec = async () => { gitReads++; return { code: gitCode, stdout: gitCode ? "" : "/repo\n" }; };
-    assert.deepEqual(await press("review"), []); assert.equal(gitReads, 0, "remote never asks local Git");
+    const gitMachines = []; let gitCode = 128;
+    scope.exec = async (_cmd, _args, options) => { gitMachines.push(options.on); return { code: gitCode, stdout: gitCode ? "" : "/repo\n" }; };
+    assert.deepEqual(await press("review"), []); assert.deepEqual(gitMachines, ["remote"], "the hotkey resolves Git on the remote machine");
     reviewSpace.machine = null;
     assert.deepEqual(await press("review"), [], "not a repository: no surface added");
     gitCode = 0;

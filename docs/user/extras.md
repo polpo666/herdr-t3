@@ -10,6 +10,12 @@ Not part of the layout and not copied by an install; add them by hand if you wan
 
 Review follows your theme, including translucent checkbox colors in themes such as Graphite. The stuck file header keeps an opaque background so scrolling code cannot overlap its filename.
 
+Remote workspaces run Review on their own machine. From this checkout, replace `HOST` with its SSH alias. Each host needs Python 3, Node and npm.
+
+```sh
+ssh HOST 'set -eu; d="$HOME/.local/share/herdr-t3-review"; npm install --prefix "$d" jin.review@0.3.4-fork.6; mkdir -p "$d/bin"; ln -sf "$(command -v node)" "$d/bin/node"; t=$(mktemp "$d/.client.XXXXXX"); cat > "$t"; mv "$t" "$d/client.py"' < scripts/remote-review.py
+```
+
 ## Theme export for Pi
 
 `extras/mods/t3-theme-export` is the Herdr half of [pi-herdr-theme](https://github.com/JinJieBeWater/pi-stuff/tree/main/packages/pi-herdr-theme), a Pi extension in [my Pi setup](https://github.com/JinJieBeWater/pi-stuff) that makes Pi's colors follow Herdr's. The mod has no UI: whenever the colors Herdr draws with change (a pick in Settings, a layout's theme, the system's light or dark mode, a built-in preset), it writes `{ "name", "colors" }` to `~/.cache/herdr-app-theme.json`; the extension watches that file and regenerates Pi's theme. Install both: copy the folder into `~/.config/herdr-app/mods/`, then ask your Herdr agent to add `{ "id": "theme-export", "type": "block", "size": { "px": 0 }, "content": { "mod": "t3-theme-export" } }` at the end of this layout's `work` column, once. Leave it shown: a hidden block never starts. It only runs in a layout that has it: switch to another and Pi keeps its colors, so add the block there too if you want Pi to follow. `scripts/update.sh` keeps that block when it updates this layout.

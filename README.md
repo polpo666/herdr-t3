@@ -38,7 +38,9 @@ Each in detail: [the guide](docs/user/guide.md).
 
 Requires Herdr 0.1.16 or newer.
 
-Ask your Herdr agent to add `herdr.dev/layouts/JinJieBeWater/herdr-t3`. By hand: copy `layouts/herdr-t3.json`, `layouts/herdr-t3.svg` and every `mods/t3-*` into `~/.config/herdr-app/`, and merge `keys.json` into yours.
+This fork adds Review for remote workspaces. Clone this repository, install the layout below, then follow the [Review setup](docs/user/extras.md#pullsreview) for each remote machine.
+
+By hand: copy `layouts/herdr-t3.json`, `layouts/herdr-t3.svg` and every `mods/t3-*` into `~/.config/herdr-app/`, and merge `keys.json` into yours.
 
 Only want the Inbox? It is also published alone: [herdr-t3-inbox](https://github.com/JinJieBeWater/herdr-t3-inbox).
 
@@ -71,7 +73,7 @@ All of them: [Keys](docs/user/guide.md#keys).
 ## Update
 
 ```sh
-git clone --depth 1 https://github.com/JinJieBeWater/herdr-t3 && herdr-t3/scripts/update.sh
+git clone --depth 1 https://github.com/polpo666/herdr-t3 && herdr-t3/scripts/update.sh
 ```
 
 It checks your configuration and required mod entry points before copying files. It updates the layout and its mods and merges `keys.json`. Your pins, settled agents, actions, theme, focus ring and installed Review bar settings stay. Uninstalled extras lose their layout blocks. See [Update](docs/user/guide.md#update).
@@ -89,7 +91,7 @@ It checks your configuration and required mod entry points before copying files.
 - `t3-chrome`: on macOS, when the zoom changes, it rewrites the window button position in the installed `layouts/herdr-t3.json`, so the buttons stay on the brand bar's middle line; it also rewrites the sidebar's minimum width there, so the sidebar is never narrower than its top row.
 - `t3-files`, read-only, where the space is (on its machine): `git rev-parse`, `git status`, `git check-ignore` and `git ls-files` (with `--no-optional-locks`, so nothing is written under `.git`), `sh` to list a folder or, on another machine, to check a file's size and search paths, `find` outside Git, `base64` for another machine's images. It copies images it shows into `cache/t3-files/` and deletes them when it stops. Right-click, on macOS: Open, Reveal in Finder and Open with run `open`; Insert into agent terminal pastes into the tab's last active terminal through the clipboard, then puts your clipboard back.
 - `t3-spaces`, `t3-agents`, `t3-inbox`, `t3-tabs`, `t3-new-menu`, `t3-picker`, `t3-actions`: for each space's icon, `git rev-parse --show-toplevel`, `sh` file tests and `base64` where the space is (on its machine); a found icon is copied into `cache/t3-icons/`.
-- `t3-menu`: `git rev-parse` in a space's folder, on its machine, to tell a linked worktree from the repository's own checkout for its menu. `t3-chrome`, `t3-tabs` and `t3-files`: `git rev-parse --show-toplevel` in the folder the tab works in, on this machine, to know whether Review can read it. `t3-chrome`: `ls` of the installed `mods` folder, to list what Settings offers as Home.
+- `t3-menu`: `git rev-parse` in a space's folder, on its machine, to tell a linked worktree from the repository's own checkout for its menu. `t3-chrome`, `t3-tabs` and `t3-files`: `git rev-parse --show-toplevel` in the folder the tab works in, on its machine, to know whether Review can read it. `t3-chrome`: `ls` of the installed `mods` folder, to list what Settings offers as Home.
 
 The layout sends no telemetry. The optional Review extra uses its configured analysis service.
 

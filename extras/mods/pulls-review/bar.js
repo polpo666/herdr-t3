@@ -85,7 +85,7 @@ export function watchReview(view, cx) {
     const where = reviewLocation(), key = locationKey(where);
     const moved = key !== view.reviewKey;
     if (moved) { view.reviewKey = key; cx.notify(); }
-    const current = view.reviews.get(key)?.root;
+    const current = where.on ? null : view.reviews.get(key)?.root;
     for (const [root, token] of view.reviewWatching) if (root !== current) {
       view.reviewWatching.delete(root);
       token.wait?.cancel();
@@ -95,11 +95,11 @@ export function watchReview(view, cx) {
     view.reviewAt.set(key, Date.now());
     cx.spawn(async (cx) => {
       try {
-        const review = where.cwd && !where.on ? await readReview(where.cwd) : null;
+        const review = where.cwd ? await readReview(where.cwd, where.on) : null;
         if (view.reviewClosed) return;
         view.reviews.set(key, review);
         const root = review?.root;
-        if (root && view.reviewKey === key && !view.reviewWatching.has(root)) {
+        if (!where.on && root && view.reviewKey === key && !view.reviewWatching.has(root)) {
           const token = { wait: null };
           view.reviewWatching.set(root, token);
           cx.spawn(async () => {
@@ -301,7 +301,7 @@ function openPicks(view, r, at, source) {
   if (view.readingPicks || !sameSource(source, reviewLocation())) return;
   view.readingPicks = true;
   return (async () => { try {
-    const { commits, branches, unpushed } = await readPicks(r);
+    const { commits, branches, unpushed } = await readPicks(r, source.on);
     // Focus moved on while git read: this repo's menu would hang over another's. Nothing opened: the button isn't on.
     if (view.reviewClosed || !sameSource(source, reviewLocation()) || !commits.length && !branches.length) { view.opened = null; return; }
     // Tall enough for the longer page, so turning pages doesn't resize it; one page alone has a title instead of the switch.
