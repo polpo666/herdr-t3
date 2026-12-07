@@ -9,7 +9,7 @@ What the [RECIPE](../../../RECIPE.md) leaves out of the sidebar's frame: exact g
 - Mark and name are one 28px button, no padding, radius 6 (`mods/t3-chrome/brand.js`), that goes Home, as T3's `SidebarBrand`: one look always, no hover look or fill, not lit at Home, no tooltip; only the keyboard focus ring. Only the brand bar has it: with the sidebar hidden the tab row keeps its toggle alone, as T3's collapsed sidebar ([tab-bar](tab-bar.md#hidden-sidebar)).
 - When the name can't fit whole, hide all of it and keep the mark; never `Her…`. The toggle never gives way.
 - The sidebar is never narrower than the brand row, as T3's `SidebarBrandWidthProbe`: `max(208, ceil(toggleLeft + 28 + 8 + 16 + 4 + name + 72))`, the 72 being T3's 4 + 2 × 28 + 12 after the brand. At that width the name ends 2 short of the right edge of the filter icon in the Inbox row below (8 in, two 28px buttons after it, its 16px icon 6 in), as T3's `Code` does; the sidebar is pressed to it when the window is narrow. Wider, the sidebar keeps its 256 and the name ends further left. With macOS window buttons and outside full screen, the brand bar writes it as the `sidebar` node's `min` in the installed `herdr-t3` layout, in the same expected-content write as the window buttons' Y below, once the name is measured and whenever zoom or the name's width changes it; Herdr has no command to change a node's `min`. Elsewhere the layout's 208 stands.
-- The rest, 8 short of the edge, is a place to drag the window. No mode button: what the sidebar shows is `cmd-shift-l` (nothing while hidden, as T3's sidebar keys) and Settings → Sidebar → Sidebar shows, which reads and selects the `sidebar-lists` stack itself and stores nothing ([ADR 0009](../../adr/0009-settings-hold-real-preferences.md)).
+- The rest, 8 short of the edge, is a place to drag the window. No mode button: what the sidebar shows is `cmd-shift-l` (nothing while hidden, as T3's sidebar keys), on the `sidebar-lists` stack; not a layout option, as it changes with a key.
 
 ## Window buttons
 
@@ -20,7 +20,7 @@ What the [RECIPE](../../../RECIPE.md) leaves out of the sidebar's frame: exact g
 
 ## Footer
 
-- 44px high. 32px buttons 4 apart (t3-tokens P3; radius 8, 16px icons), 8 in from the side and 4 from the top: Herdr Settings, the layout's sliders button (Layout Settings), then Clean up (`trash-2` icon, running `t3-tabs.cleanup`, which opens its dialog), a plain 32px icon button with no count and never disabled: whether a shell is idle takes a probe, so a press with nothing in it gets a toast ([dialogs](dialogs.md#clean-up)). Its tooltip reads `Clean up` with its shortcut.
+- 44px high. 32px buttons 4 apart (t3-tokens P3; radius 8, 16px icons), 8 in from the side and 4 from the top: Herdr Settings (where the layout's options are too), then Clean up (`trash-2` icon, running `t3-tabs.cleanup`, which opens its dialog), a plain 32px icon button with no count and never disabled: whether a shell is idle takes a probe, so a press with nothing in it gets a toast ([dialogs](dialogs.md#clean-up)). Its tooltip reads `Clean up` with its shortcut.
 - The free space between them and the edge holds the Undo notice ([inbox](inbox.md#undo-notice)).
 - When an update has downloaded: a right-aligned 32px `Update` pill, 12px `accent` text on a 15% `accent` wash, running `app.update`.
 
@@ -38,7 +38,7 @@ The sidebar keeps two icon columns at its right edge, in Inbox and Lists alike: 
 - Drawn 16px, radius 25%.
 - Otherwise the name's first letter or digit, capitalised, bold mono at 8.25/16 of the mark, in one of T3's 18 colours picked by a hash of the name (Tailwind 400 on dark themes, 600 on light), on a 14% wash of that colour. No usable character: a folder icon.
 - Found icons are rechecked after ten minutes, missing ones after one.
-- Reads run on the space's machine: `git rev-parse --show-toplevel`, `sh -c` file tests, `base64`. Copies are kept under the app's `cache/t3-icons/`; icon and colour metadata is shared (`t3.spaceIcons`, see [storage](../storage.md)).
+- Reads run on the space's machine. Every place a draw finds due shares one `sh -c` per machine (`git rev-parse --show-toplevel`, then the well-known file tests); only a found icon adds a `base64`, and a page's linked icon a file test. Each command Herdr starts forks the whole app, so the count must not grow with the spaces. Copies are kept under the app's `cache/t3-icons/`; icon and colour metadata is shared (`t3.spaceIcons`, see [storage](../storage.md)).
 
 ## Status marks
 

@@ -10,7 +10,7 @@
   - Spaces：只在不寻常时显示仓库、分支和领先/落后；worktree 折叠在所属仓库下，checkout 开没开都一样；机器多于一台时按机器分组，`ctrl-1…9` 和切换下一个 space 的键按看到的顺序走。
   - Agents：按 space 或按优先级分组，可置顶，子 agent 缩进在父级下。
   - Inbox：T3 式 Settle。需要你的 agent 以卡片留在上方，等你处理的排最前。结束的 agent 可以收进 **Settled**，有新工作时自动回来。工作中的 agent 折叠进 Working。Snooze 把不需要你的 agent 藏到你选的时间。要结束已 Settle 的 agent 进程，用 **Clean up**。
-- **各处同一个名字**：Inbox 卡片、agents 列表、标签和窗格标题用同一条规则给终端取名：Pi 在跑时用 Pi 会话名；顶层 agent 独占标签时，你命名过的标签优先于有意义的终端标题；多个顶层 agent 共用标签时，有意义的终端标题优先，各自显示自己的标题，没有会话名或标题的同伴（例如无会话名的 Pi）仍保留标签名；最后是程序名。子 agent 不继承标签名；Pi 退出后在原处启动的 lazygit 显示为 lazygit，不沿用旧会话名。
+- **各处同一个名字**：Inbox 卡片、agents 列表、标签和窗格标题用同一条规则给终端取名：你给窗格起的名字（Rename pane）最优先；其次 Pi 在跑时用 Pi 会话名；顶层 agent 独占标签时，你命名过的标签优先于有意义的终端标题；多个顶层 agent 共用标签时，有意义的终端标题优先，各自显示自己的标题，没有会话名或标题的同伴（例如无会话名的 Pi）仍保留标签名；最后是程序名。子 agent 不继承标签名；Pi 退出后在原处启动的 lazygit 显示为 lazygit，不沿用旧会话名。
 - **各处同一套状态标记**：工作中是虚线圆，blocked 或这一轮失败时显示 `!`，done 显示圆点。已 Settle 或 Snooze 的 agent 在各处都不再显示 done 圆点，Lists 也一样；只有 Inbox 会藏起工作中的 Snooze agent，其他地方照样标出工作中。显示 Inbox 时，标签上不显示任何标记：什么需要你由侧栏来说。
 - **窄标签、带框窗格**：24px 标签，照 T3 的面板标签，标签栏和 space 面板里是同一种：悬停时 × 盖住图标，状态标记留在右端，中键关闭，名字被截断时悬停显示全名；圆角窗格带 28px 标题栏（名字、目录；悬停时出现分屏、缩放、关闭）；分屏时，你不在的窗格标题栏变暗，同 T3。窗格标题不再重复显示窗格自身的状态或收起标记（状态已在侧栏与标签栏呈现）；有活后代时，右端的子 agent 按钮写它启动的全部后代数量，需要你时变色，有任意后代在跑时数字前加工作标记，tooltip 写需要你和在跑的个数。点开按树序列出，每行是程序图标、名字和 Agents 行同样的标记：工作时长、Needs you、红色 Failed、没看过的完成圆点或空闲时长。指针或 Up／Down 点亮行，点行或 Enter peek；右键打开侧栏同一份 agent 菜单，含 Send back、Copy address，Escape 关闭。Inbox 里就靠它打开子 agent。zoom 一个分屏的标签，标签栏会展开它的各个窗格，每个一段：点一段就改 zoom 它；用窗格标题栏的缩放按钮或 `cmd-shift-enter` 还原分屏。
 - **Inbox 下的标签栏**：以你正在看的 agent 为主角，也就是 Inbox 亮着的卡片。左边是它的 space（点击打开空间菜单，可点 New tab `⌘T` 新建标签页，或直接找到并切到当前 space 下的全部 agent、缩进子 agent 与终端程序／shell，右键列表行打开该 agent 或窗格的菜单，指针移到行上出现的 `×` 或按 `ctrl-d` 关闭它，菜单保持打开）、是子 agent 时的父级和它的名字；点名字或 `⌄` 打开这个 agent 的菜单：Pin、Settle、Snooze、Mark unread，和卡片上一样，未由 Pi 会话名命名的顶层 agent 还有 Rename（与另一顶层 agent 共用标签时显示 Rename tab）。右键名字或父级打开那个 agent 的菜单，和 T3 一样；右键 space 仍打开 space 的菜单。这里只写你正在看的 agent：同一标签里的其他 agent 用它的卡片或窗格去。右边分开放：它的子 agent 的标签，再是不含 agent 的标签。焦点在程序上时 agent 留在那里但不亮；从标签栏进入工具标签时它变暗，点它回去。开了新标签之后（不管从哪里开）只有 space，直到你再看某个 agent。这个 agent 的窗格单独显示时，标题里不再写标签栏已经写了的名字。
@@ -30,7 +30,7 @@
 - 机器名旁的警告表示断开后 agent 会停止，即使现在仍已连接。点警告查看 Herdr 的说明和 Copy 按钮，再自行到那台机器上执行建议的命令。此报告需要远程 herdr-core 0.1.21 或更新版本；旧 core 没有该字段时不显示警告。
 - **程序图标**：Inbox、Agents、标签、窗格标题、Go to 和子 agent 菜单直接使用 Herdr 官方素材，保留原有留白和配色，图标槽按各组件的尺寸绘制。
 - **Space 标记**：space 显示其仓库的 favicon（在它所在的机器上查找），没有时显示 T3 配色的首字母图标。
-- **右键菜单**：代表 agent、space、仓库、机器、标签或窗格的东西，右键都打开它的菜单，在哪里右键都是同一份。agent 的（Inbox 卡片、Agents 行、标签栏里的名字）：Pin、Settle、Snooze 或 Wake、Mark unread（只在 Inbox 下有，侧栏显示或隐藏都可用；鼠标停在 Snooze 上，时间选项在菜单旁边展开，同 T3 的子菜单；Mark unread 在已结束过一轮的空闲 agent 上出现，原地把它标回 Done（不切路由），Inbox 卡片、space 切换菜单以及 Lists 下的 Agents 和标签栏都会显示未读圆点，并清除 Settled 或 Snoozed）、未由 Pi 会话名命名的顶层 agent 显示 Rename（与另一顶层 agent 共用标签时显示 Rename tab）、Copy address、Send back 回父级、Close pane。space 的（Spaces 或 Agents 里的行、标签栏、Inbox 的筛选）：New tab、Rename、Copy path、New worktree 和 Open worktree、Remove worktree、Close。Spaces 里仓库那一行暗行：Open、Copy path。机器标题：New space here、Connect。标签的：New tab、Rename、Close。窗格的（终端、窗格标题栏）：Split、Zoom pane 或 Unzoom pane、Copy address、Send right-clicks to pane、Close pane。当下做不了的不列出来。
+- **右键菜单**：代表 agent、space、仓库、机器、标签或窗格的东西，右键都打开它的菜单，在哪里右键都是同一份。agent 的（Inbox 卡片、Agents 行、标签栏里的名字）：Pin、Settle、Snooze 或 Wake、Mark unread（只在 Inbox 下有，侧栏显示或隐藏都可用；鼠标停在 Snooze 上，时间选项在菜单旁边展开，同 T3 的子菜单；Mark unread 在已结束过一轮的空闲 agent 上出现，原地把它标回 Done（不切路由），Inbox 卡片、space 切换菜单以及 Lists 下的 Agents 和标签栏都会显示未读圆点，并清除 Settled 或 Snoozed）、未由 Pi 会话名命名的顶层 agent 显示 Rename（与另一顶层 agent 共用标签时显示 Rename tab），窗格已有名字时改为 Rename pane、Copy address、Send back 回父级、Close pane。space 的（Spaces 或 Agents 里的行、标签栏、Inbox 的筛选）：New tab、Rename、Copy path、New worktree 和 Open worktree、Remove worktree、Close。Spaces 里仓库那一行暗行：Open、Copy path。机器标题：New space here、Connect。标签的：New tab、Rename、Close。窗格的（终端、窗格标题栏）：Split、Zoom pane 或 Unzoom pane、Rename pane（名字留空即取消命名）、Copy address、Send right-clicks to pane、Close pane。当下做不了的不列出来。
 - **关闭前确认**：标签或窗格的 ×、标签上的中键、`cmd-w`、`cmd-shift-w` 和右键菜单的 Close 在有程序运行时先询问，没有程序运行时直接关闭。开框后标签里增加了终端，或关闭标签会连带关闭整个 space 时，会再次询问。
 - **space 面板**：窗口最右面板按 space 归属，跨终端标签；每 space 记标签列表、当前项、开关和放大，宽度全窗口共用。初次打开为空，Open a surface 提供 Files F 和装了扩展才有的 Review R，+ 同样提供。Review 读标签工作处的仓库：最后活动终端所在文件夹，没有时用 space 文件夹，所以 space 文件夹不是仓库时，也能评审你 `cd` 进去的仓库；不在 Git 仓库里时置灰并说明原因。+ Files 添加或选中整宽树的通用标签；文件原位替换通用标签，已有标签就选中它，其他文件追加。文件标签共用一棵树，选标签清空搜索并定位文件；Review 唯一。顶栏依次是标签、紧跟末标签的 +、放大／恢复和面板开关，平台按钮只在窗口最右；标签左侧图标在悬停或键盘聚焦时换成 ×。标签放不下时用滚轮横滚，‹ › 并排出现在标签后，哪边到头哪边置灰，当前标签自动滚入。同名文件照 T3 看起来一样；名字被截断时悬停显示全名。右上角的详情、Lists 的 + 和面板开关是一组，右缘对齐窗格头最右的控件；面板头的首个标签和末个按钮，与下面 Files 或 Review 的头部同边。隐藏（`cmd-alt-b`）保留标签并退出放大。×、中键或在 Files／Review 里按 `cmd-w` 关闭当前标签，不关背后的终端；选右邻、无则左邻，最后一个关闭收起，重开为空。标签菜单：Copy path、Close、Close others、Close to the right、Close all。在 Files／Review 里按 `cmd-t` 在 + 下打开菜单，F／R 添加，方向键和 Enter 可用；终端里的 `cmd-t` 仍是新标签。切换保留 Review 的范围／组／文件／位置，关闭再添加从默认开始。每 space 只保留最近显示三个文件的预览／Editor／阅读位置，更早的回顶重读；每类 surface 完整数据只留最近三个 space。隐藏停止刷新、回来补读，不留递归 watcher（Files 本机通常 5s、远程 10s，Review 15s）。
 - **Files**：只读浏览当前 space 的文件夹，本机、远程都可以。终端在项目子目录里切换时，Files 保持锚定在项目根目录；如果 space 起在本机主目录，或终端迁出了原保存目录，Files 会跟随该 space 的实时工作目录并锚定在新目录，换根时清掉旧文件标签、搜索词和已打开的菜单（保留 Review）。通用 Files 是整宽的树；打开文件后，内容在左、树在右。目录图标随展开开合，文件显示类型图标，只含一个子目录的目录连成一行（`a / b`），折起后也一样；Review 的树也是这个样子。Git 忽略的条目变暗，改动标记只在 Review 里有。Search files 也能找到还没展开的目录里的文件，结果仍按目录排成树；超过 200 个时留下文件名命中的和路径短的。还没搜的词显示加载中，不会配着别的词的结果。打开结果不清搜索，从别处切到文件标签才清空并定位到那个文件。Escape 清空并退出输入。刷新和全部展开／折叠在搜索框两旁；折叠后，之前没做完的展开不会再把目录打开。树里可以用方向键、Home／End、Enter／Space，每次选中一行。从标签或命令打开文件不会把键盘从终端拿走；点树、点面包屑或 Locate 才会。面包屑上的目录在原文件旁边打开，还能点回原文件；点 › 弹出这个目录的内容，同 T3 只用一个菜单：点里面的目录就在原地换成它，顶上的 **Back**（或 ←）回上一级，Esc 关闭，选中文件就打开。头部的 Open in 与详情共用编辑器偏好和菜单：菜单里选只是记住，主按钮才打开。Preview／Code、换行和树开关切换时位置不变，用不上时置灰并说明原因。Markdown 默认显示预览，代码和图片也能看。右键或 Shift+F10 打开菜单（`cmd-w` 关菜单，不关标签）：本机的 Open、Reveal、Open with，复制相对路径，以及插入到本标签最后活动的终端（没有就置灰）。插入不按回车，借用的剪贴板文字会还原，剪贴板里的图片和你刚复制的新内容不会被覆盖。拖动树的左边，或聚焦后用 ←／→、Home／End 调宽；宽度和换行设置与 Review 分开。文字只在可见时刷新，图片重新选中才刷新。面包屑上的目录悬停时只提亮文字、不铺底色，键盘聚焦仍有焦点环。面包屑和树行即使被截断也不显示悬停提示，Open in 的箭头只有无障碍标签。 可将任意文件或文件夹行拖进终端，Herdr 为路径加引号并粘贴，不按 Enter。本机文件可复制到远程终端，目录不能上传；远程路径只能拖进同一台机器的终端。含控制字符的路径会被拒绝，拖到终端外即取消；菜单里的 Insert into terminal 仍是独立入口。
@@ -48,13 +48,12 @@
 
 Insert 拒绝包含控制字符的路径；可改用 Copy path。
 
-- **侧栏**：`cmd-shift-l` 或设置里的 Sidebar shows 切 Lists 和 Inbox；侧栏隐藏时只有设置能切，和 T3 一样，这时侧栏快捷键不起作用。窗口按钮后面的按钮或 `cmd-b` 隐藏侧栏；隐藏后这个按钮留在原处，点它把侧栏找回来；和 T3 一样，旁边不再放别的，回 Home 用 `cmd-shift-h`。隐藏期间，不管在 Home 还是别处，布局都不显示 agent 在做什么：有 agent 需要你时，Herdr 自己的通知照样会告诉你；把侧栏找回来就能看到全部。`cmd-shift-b` 打开详情。
+- **侧栏**：侧栏显示时 `cmd-shift-l` 切 Lists 和 Inbox；和 T3 一样，侧栏隐藏时侧栏快捷键不起作用。窗口按钮后面的按钮或 `cmd-b` 隐藏侧栏；隐藏后这个按钮留在原处，点它把侧栏找回来；和 T3 一样，旁边不再放别的，回 Home 用 `cmd-shift-h`。隐藏期间，不管在 Home 还是别处，布局都不显示 agent 在做什么：有 agent 需要你时，Herdr 自己的通知照样会告诉你；把侧栏找回来就能看到全部。`cmd-shift-b` 打开详情。
 - **打开菜单的按钮**：详情、面板 `+`、子 agent 计数、排序、New space、New tab in… 等按钮在菜单或弹层开着时保持按下，提示不会盖在上面；再点一次就关闭。
 - **Inbox**：鼠标移到已结束的卡片上，点 `✓ Settle` 收起；有新工作时它会自己回来，也可以点那一行的撤销箭头拿回来。`cmd-shift-s`（隐藏侧栏时也能用，Lists 里不起作用）Settle 当前查看的 agent 并回到 Home，已 Settle 的则取回。你自己取回的 agent（点撤销箭头、拖出 Settled 或按 `cmd-shift-s`）排到 Active 顶部。点 `Undo` 则放回原位。接着按 `cmd-]` 打开最上面的卡片，可以逐张处理。卡片和行可以像 T3 一样拖动：移动 6px 即拿起；`Pinned` 和 `Active` 标签展开，拿起的行标出松开后的动作（Pin、Unpin、Settle、Un-settle），列表在落点让出位置。Pinned 保留你排的顺序，新置顶的排最上，Active 和 Settled 按各自的排序。按 Esc 或从侧栏左右两侧拖出放回原处，从上下边缘拖出则按标记落下；Working 卡片拿不起来。按住卡片的 `✓ Settle`（或已 Settle 行的撤销箭头）划过多行，可以一次 Settle（或取回）整段。和 Agents 列表共用同一份置顶。
-- **设置**：侧栏底部的 sliders 按钮或 `cmd-shift-,` 打开布局自己的设置，样子和 Herdr 的设置一样。改动立即生效，更新后也保留。
+- **设置**：布局的选项在 Herdr 自己的 Settings 里（侧栏底部的齿轮，或 `cmd-,`），Look 页顶部的 Herdr T3 卡片。改动立即生效，更新后也保留。
   - **After putting away**：Home（默认），或 Next card：Settle、Snooze、拖走或划走当前查看的 agent 后打开下一张卡片，没有下一张就回 Home。关闭 agent 的标签仍回 Home。
-  - **Home shows**：Default 是三个按钮的页面；Terminal 是主目录下的 shell；也可以选你自己的 mod。`~/.config/herdr-app/mods` 里 `mod.json` 写了 `"home": true` 的 mod 才会出现在选项里。选了立即替换。在 Home 的终端里起 agent，这个 space 会原地变成普通 space，按目录命名，画面不动；下次回 Home 会新建一个 Home。
-  - **Sidebar shows**（在 Sidebar 页）：Inbox 或 Lists，和 `cmd-shift-l` 是同一个开关。
+  - **Home shows**：Default 是三个按钮的页面；Terminal 是主目录下的 shell；装了 [asciicn 壁纸](extras.zh-CN.md#asciicn-壁纸)后多一个 Wallpaper。选了立即替换。在 Home 的终端里起 agent，这个 space 会原地变成普通 space，按目录命名，画面不动；下次回 Home 会新建一个 Home。
 - **聚焦边框**（默认关闭）：把 `~/.config/herdr-app/layouts/herdr-t3.json` 里窗格的 `focus.color` 从 `"background"` 改成 `"accent"`（或其他主题色），聚焦的窗格就会有边框。保存即生效。
 - **Snooze**：鼠标移到卡片上（工作中的也可以，需要你的不行），点时钟选时间。它进 Snoozed 收纳区等待，到点回到原位并标 `Woke`，直到你在选中 Inbox 时看过它，或点一下这个标记。其间需要你时它会出现；这一轮失败、你在查看时给了新工作（Lists 里也算）、置顶或 Settle 都会结束 Snooze。5 秒内可以点 `Undo` 撤回；在收纳区里，悬停一行出现划掉的闹钟（按住划过多行可以一次叫醒整段），也可以把它拖出来。
 
@@ -70,7 +69,6 @@ Insert 拒绝包含控制字符的路径；可改用 Copy path。
 | `cmd-shift-s` | `t3-tabs.settle` | Settle 当前查看的 agent 并回到 Home，已 Settle 的则取回。选中 Inbox 时能用，显示或隐藏都一样；Lists 里不起作用。忙着的不动，置顶的会取消置顶 |
 | `cmd-shift-z` | `t3-tabs.undo` | Undo，提示可撤销时有效 |
 | `cmd-shift-h` | `t3-tabs.home` | 回到 Home |
-| `cmd-shift-,` | `t3-tabs.settings` | 打开布局的设置 |
 | `cmd-alt-b` | `t3-tabs.panel` | 打开 space 面板并停在上次的页面，或关闭它 |
 | `cmd-shift-g` | `t3-tabs.review` | 打开面板并切到 Review；已在显示 Review 就关闭面板。需装 Review 扩展 |
 | `cmd-shift-e` | `t3-tabs.files` | 打开面板并切到 Files；已在显示 Files 就关闭面板 |
@@ -110,8 +108,8 @@ git clone --depth 1 https://github.com/JinJieBeWater/herdr-t3 && herdr-t3/script
 也可以对你的 Herdr agent 说：「更新 Herdr T3：clone github.com/JinJieBeWater/herdr-t3，运行里面的 `scripts/update.sh`，然后对每个 `mods/t3-*` 跑 `herdr-app check`。」mod 保存后自动重载，不用重启。脚本需要 `jq` 和 `rsync`；缺少其中之一，或者你的 `keys.json`、布局不是有效的 JSON 时，它会在改动任何文件前停下。
 
 - 覆盖：`mods/t3-*` 和 `layouts/herdr-t3.*`（并删掉已移除的文件），以及你已安装的 Review、主题导出扩展和附带主题。没安装的扩展不会被装上。
-- 合并 `keys.json`：仓库的按键写进你的 `layout:herdr-t3` 分区和弹窗的 `mod:…` 分区，相同的键被替换，并逐条打印被替换的，方便你改回去；其他按键和分区不动。你的分区里有、仓库没有的键也会打印出来：旧键（比如 `"cmd-shift-a": "t3-tabs.view"`）可以删掉。
-- 会保留的内容包括置顶、折叠、排序、布局的设置、Settled 收纳区和已 Settle 的 agent、New 记住的项目，以及你的动作。已安装布局里的主题、当前侧栏、聚焦边框颜色、面板的 Review 位，以及仍已安装的 Review 栏和主题导出块配置也会保留。扩展卸载后，下次更新会移除它的布局块。
+- 合并 `keys.json`：仓库的按键写进你的 `layout:herdr-t3` 分区和弹窗的 `mod:…` 分区，相同的键被替换，并逐条打印被替换的，方便你改回去；其他按键和分区不动。你的分区里有、仓库没有的键也会打印出来：旧键（比如 `"cmd-shift-a": "t3-tabs.view"`）可以删掉。指向布局已经没有的命令（`t3-tabs.settings`）的键，它会自己删掉并说明。
+- 会保留的内容包括置顶、折叠、排序、布局的选项、Settled 收纳区和已 Settle 的 agent、New 记住的项目，以及你的动作。已安装布局里的主题、当前侧栏、聚焦边框颜色、面板的 Review 位，以及仍已安装的 Review 栏和主题导出块配置也会保留。扩展卸载后，下次更新会移除它的布局块。
 - 会丢掉：你对被覆盖文件的其他修改，需要重新改。Settle 后跳到下一张卡片现在是一项设置，不用再改文件。
 - 如果首次安装时因为重名改过名字，脚本并不知道：它会装上原来的名字，你可以让布局改回指向自己那份，或者删掉那份。
 - 改了什么、一些键的效果有什么变化：见[更新日志](../../CHANGELOG.zh-CN.md)。

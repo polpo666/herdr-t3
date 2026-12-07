@@ -2,6 +2,21 @@
 
 English · [中文](CHANGELOG.zh-CN.md)
 
+## 2026-12-05
+
+- Requires Herdr 0.1.19 or newer.
+- The layout's settings moved into Herdr's own Settings: **After putting away** and **Home shows** are at the top of Settings › Look, in the Herdr T3 card. The layout's settings window, its sliders button in the sidebar footer and `cmd-shift-,` are gone; `cmd-,` opens Settings. `scripts/update.sh` carries your choices over and deletes the old `cmd-shift-,` binding. Home shows offers Default, Terminal and, once the asciicn wallpaper is installed and the update has run, Wallpaper; another mod of your own is no longer offered. Inbox or Lists is no longer in settings: `cmd-shift-l` switches it.
+- **Rename pane** in a pane's right-click menu, as in Herdr's own layout. A name you give a pane is what cards, lists, tabs, pane headers and Go to call it, ahead of Pi's session and a named tab; an agent's menu then offers Rename pane instead of Rename. An empty name takes it away. Before, a pane named in another layout showed under its old name here.
+- With the Herdr window minimized, covered or on another desktop, the Spaces list stops asking `hc` about machines every 15 seconds, and asks once when you see it again.
+
+## 2026-11-27
+
+- When git speaks another language (Ubuntu with a language pack), the Spaces list no longer asks again, every minute while Herdr is in front and all at once when you come back to it, whether each folder outside Git is a repo (#16). It used to understand git's "not a git repository" only in English.
+
+## 2026-11-26
+
+- With many spaces, the Lists sidebar no longer shows "This view could not be re-rendered … interrupted" about once a minute (#16). Project icons are now looked up with one command per machine, not two or more per space. Since Herdr 0.1.18 every command a mod starts forks the whole app, and a burst of them made the Spaces list miss its render limit.
+
 ## 2026-11-25
 
 - Review reads commits and uncommitted changes on configured remote Herdr machines.

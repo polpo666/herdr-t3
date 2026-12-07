@@ -10,9 +10,9 @@ ${kit.strip(read("surfaces.js"))}\n${kit.strip(read("panel.js"))}`;
 function fixture(from, { hidden = false, buttons = false, home = "t3-home" } = {}) {
   const saved = { "t3-tabs.home": "h", "t3.panels": {
     b: { tabs: [{ id: "files", born: 1 }], active: "files", open: true, wide: true },
-  }, "t3.settings": { homeMod: home === "terminal" ? null : home === "split" ? "t3-home" : home } };
+  } }, options = { home: home === "split" ? "t3-home" : home };
   let active = from, child = from === "h" ? "home-main" : "main", row = from === "h" && !hidden && !buttons ? 8 : 40;
-  // Home's own branch, whole, for one mod's pane; a Terminal or split Home keeps the framed one (docs/adr/0021).
+  // Home's own branch, whole, for one mod's pane; a Terminal or split Home keeps the framed one.
   let view = from === "h" && home === "t3-home" ? "work-home" : "work-away";
   const caption = buttons ? 8 + 3 * 28 : 0;
   let open = from === "b", wide = open, page = open ? "files" : "panel-empty", end = open ? 0 : caption + (from === "h" ? 0 : 32);
@@ -45,7 +45,7 @@ function fixture(from, { hidden = false, buttons = false, home = "t3-home" } = {
   const cx = { spawn() {}, notify() {}, focus_handle() {} };
   const globals = {
     View: class {}, div: el, h_flex: el, v_flex: el, theme: () => ({}), props: () => ({ part: "keys" }), settings: () => ({}),
-    shared: key => saved[key], setShared: (key, val) => { saved[key] = val; }, window: () => ({ buttons }),
+    layoutOptions: () => options, shared: key => saved[key], setShared: (key, val) => { saved[key] = val; }, window: () => ({ buttons }),
     spaces, panes, agents: () => [], terminals: () => [], machines: () => [], focused: () => null,
     layout: () => ++layouts && ({ children: [{ id: "sidebar", hidden, children: [{ id: "sidebar-lists", active: "lists" }] },
       { id: "work", hidden: wide, children: [{ id: "work-view", active: view, children: [{ id: "work-away", children: [{ id: "tabs-row", size: { px: row } },
@@ -136,7 +136,7 @@ function fixture(from, { hidden = false, buttons = false, home = "t3-home" } = {
   }
   assert.equal(JSON.parse(read("../../keys.json"))["layout:herdr-t3"]["cmd-b"], "t3-tabs.toggle-sidebar", "cmd-b is the same action as the buttons");
   // The layout's two branches: framed work for away and a Terminal or split Home, and Home whole: a 40 row to drag the window
-  // by, drawn by t3-tabs, over a surface with no frame (docs/adr/0021).
+  // by, drawn by t3-tabs, over a surface with no frame.
   {
     const root = JSON.parse(read("../../layouts/herdr-t3.json")), node = (n, id) => n?.id === id ? n : (n?.children ?? []).reduce((hit, c) => hit ?? node(c, id), null);
     const work = node(root, "work"), view = node(root, "work-view");

@@ -2,6 +2,21 @@
 
 [English](CHANGELOG.md) · 中文
 
+## 2026-12-05
+
+- 需要 Herdr 0.1.19 或更新版本。
+- 布局的设置搬进了 Herdr 自己的 Settings：**After putting away** 和 **Home shows** 在 Settings › Look 顶部的 Herdr T3 卡片里。布局自己的设置窗口、侧栏底部的 sliders 按钮和 `cmd-shift-,` 都去掉了，`cmd-,` 打开 Settings。`scripts/update.sh` 会沿用你原来的选择，并删掉旧的 `cmd-shift-,` 绑定。Home shows 提供 Default、Terminal，装了 asciicn 壁纸并跑过更新后还有 Wallpaper；不再提供你自己的 mod。Inbox 还是 Lists 不再放在设置里，由 `cmd-shift-l` 切换。
+- 窗格右键菜单新增 **Rename pane**，和 Herdr 自带布局一样。你给窗格起的名字会用在卡片、列表、标签、窗格标题和 Go to 里，优先于 Pi 会话名和标签名；此时 agent 菜单里的 Rename 换成 Rename pane。名字留空即取消命名。之前在别的布局里给窗格起的名字，在这里不显示。
+- Herdr 窗口最小化、被完全挡住或在别的桌面时，Spaces 列表不再每 15 秒向 `hc` 询问机器状态，再次看到窗口时立即问一次。
+
+## 2026-11-27
+
+- git 输出其他语言时（例如装了语言包的 Ubuntu），Spaces 列表不再反复检查 Git 之外的目录是不是仓库（#16）。之前 Herdr 在前台时每分钟问一遍，切回 Herdr 时全部一起问。原因是它只认英文的「not a git repository」。
+
+## 2026-11-26
+
+- space 较多时，Lists 侧栏不再大约每分钟出现一次「This view could not be re-rendered … interrupted」（#16）。项目图标改为每台机器用一条命令查找，不再每个 space 两条以上。Herdr 0.1.18 起 mod 启动的每条命令都会让整个应用 fork 一次，这些命令集中出现时，Spaces 列表会超出绘制时限。
+
 ## 2026-11-25
 
 - Review 可以通过 Herdr 连接读取远程工作区的提交和未提交更改。
